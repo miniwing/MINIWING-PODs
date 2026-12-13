@@ -12,7 +12,12 @@
 NS_ASSUME_NONNULL_BEGIN
 
 #define UIRectCornerNone                     (0)
-#define UITableViewXStyleInsetGrouped        (3)
+
+#ifdef __IPHONE_13_0
+#  define UITableViewXStyleInsetGrouped      UITableViewStyleInsetGrouped
+#else
+#  define UITableViewXStyleInsetGrouped      (3)
+#endif
 
 @interface UITableViewCellX : UITableViewCell
 
@@ -33,6 +38,10 @@ NS_ASSUME_NONNULL_BEGIN
 @end
 
 @interface UITableViewCellX ()
+
++ (CGFloat)cornerRadii;
++ (CGFloat)constraintLeftInset;
++ (CGFloat)constraintRightInset;
 
 - (void)setRectCorner:(UIRectCorner)aRectCorner;
 //- (void)setRectCorner:(UIRectCorner)aRectCorner rectCornerRadius:(CGFloat)aRectCornerRadius;

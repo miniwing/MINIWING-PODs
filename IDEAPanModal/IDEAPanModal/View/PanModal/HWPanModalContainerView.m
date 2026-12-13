@@ -286,14 +286,23 @@
 }
 
 - (void)updateRoundedCorners {
+   
     if ([self.presentable shouldRoundTopCorners]) {
+       
         [self addRoundedCornersToView:self.panContainerView.contentView];
-    } else {
+       
+    } /* End if ([self.presentable shouldRoundTopCorners]) */
+    else {
+       
         [self resetRoundedCornersToView:self.panContainerView.contentView];
-    }
+       
+    } /* End else */
+   
+    return;
 }
 
 - (void)addRoundedCornersToView:(UIView *)view {
+   
     CGFloat radius = [self.presentable cornerRadius];
 
     UIBezierPath *bezierPath = [UIBezierPath bezierPathWithRoundedRect:view.bounds byRoundingCorners:UIRectCornerTopRight | UIRectCornerTopLeft cornerRadii:CGSizeMake(radius, radius)];

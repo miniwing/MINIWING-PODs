@@ -175,7 +175,6 @@
 - (void)setRectCorner:(UIRectCorner)aRectCorner {
    
    _rectCorner       = aRectCorner;
-   //   _rectCornerRadius = aRectCornerRadius;
    
    if (UITableViewStyleGrouped == self.tableViewXStyle) {
 
@@ -192,6 +191,12 @@
 }
 
 + (CGFloat)cornerRadii {
+   
+   if (@available(iOS 13.0, *)) {
+      
+      return 16.0;
+      
+   } /* End if (@available(iOS 13.0, *)) */
    
    return 8.0f;
 }

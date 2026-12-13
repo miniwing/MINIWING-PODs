@@ -66,15 +66,22 @@
    
    // Do any additional setup after loading the view.
 #if IDEA_NIGHT_VERSION_MANAGER
-   [self.tabBar setTintColorPicker:DKColorPickerWithKey(IDEAColor.appTabbarTint)];
-   [self.tabBar setBackgroundColorPicker:DKColorPickerWithKey(IDEAColor.appTabbarBackground)];
-   [self.tabBar setBarTintColorPicker:DKColorPickerWithKey(IDEAColor.appTabbarBackground)];
-   
-   [self.tabBar setBackgroundImage:[UIImage new]];
-   [self.tabBar setShadowImagePicker:^UIImage *(DKThemeVersion *aThemeVersion) {
+   if (@available(iOS 26.0, *)) {
+            
+   } /* End if (@available(iOS 26.0, *)) */
+   else {
       
-      return [UIImage imageWithColor:[IDEAColor colorWithKey:IDEAColor.separator] size:CGSizeMake(1, 0.5)];
-   }];
+      [self.tabBar setTintColorPicker:DKColorPickerWithKey(IDEAColor.appTabbarTint)];
+      [self.tabBar setBackgroundColorPicker:DKColorPickerWithKey(IDEAColor.appTabbarBackground)];
+      [self.tabBar setBarTintColorPicker:DKColorPickerWithKey(IDEAColor.appTabbarBackground)];
+      
+      [self.tabBar setBackgroundImage:[UIImage new]];
+      [self.tabBar setShadowImagePicker:^UIImage *(DKThemeVersion *aThemeVersion) {
+         
+         return [UIImage imageWithColor:[IDEAColor colorWithKey:IDEAColor.separator] size:CGSizeMake(1, 0.5)];
+      }];
+      
+   } /* End else */
 #else /* IDEA_NIGHT_VERSION_MANAGER */
    [self.tabBar setTintColor:UIColor.appTabbarTintColor];
    [self.tabBar setBackgroundColor:UIColor.appTabbarBackgroundColor];

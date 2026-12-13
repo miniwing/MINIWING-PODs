@@ -42,8 +42,19 @@
         }
             break;
         case HWBackgroundBehaviorCustomBlurEffect: {
-            self.backgroundBlurRadius = 10;
-            self.blurTintColor = [UIColor whiteColor];
+           
+           if (@available(iOS 18.0, *)) {
+              
+              self.backgroundBlurRadius = 24;
+
+           } /* End if (@available(iOS, 18.0, *)) */
+           else {
+              
+              self.backgroundBlurRadius = 16;
+
+           } /* End else */
+
+           self.blurTintColor = [UIColor whiteColor];
         }
             break;
         default: {
